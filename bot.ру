@@ -1,0 +1,83 @@
+
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
+
+TOKEN = "ВСТАВЬ_ТОКЕН"
+
+main_menu = ReplyKeyboardMarkup([["🛒 Купить"]], resize_keyboard=True)
+
+catalog = ReplyKeyboardMarkup([
+    ["🎮 PUBG Mobile"],
+    ["📱 Telegram"],
+    ["⭐ Brawl Stars"],
+    ["⬅️ Назад"]
+], resize_keyboard=True)
+
+pubg = ReplyKeyboardMarkup([
+    ["60 UC — 99 ₽"],
+    ["325 UC — 400 ₽"],
+    ["660 UC — 899 ₽"],
+    ["1800 UC — 2299 ₽"],
+    ["3850 UC — 4400 ₽"],
+    ["8100 UC — 8900 ₽"],
+    ["16200 UC — 17900 ₽"],
+    ["24300 UC — 25900 ₽"],
+    ["32400 UC — 34000 ₽"],
+    ["40500 UC — 43200 ₽"],
+    ["⬅️ Назад"]
+], resize_keyboard=True)
+
+telegram_menu = ReplyKeyboardMarkup([
+    ["50 — 80 ₽"],
+    ["75 — 120 ₽"],
+    ["100 — 145 ₽"],
+    ["150 — 220 ₽"],
+    ["250 — 350 ₽"],
+    ["350 — 500 ₽"],
+    ["500 — 750 ₽"],
+    ["750 — 1200 ₽"],
+    ["1000 — 1400 ₽"],
+    ["1500 — 2200 ₽"],
+    ["2500 — 3500 ₽"],
+    ["5000 — 6900 ₽"],
+    ["10000 — 14000 ₽"],
+    ["⬅️ Назад"]
+], resize_keyboard=True)
+
+brawl = ReplyKeyboardMarkup([
+    ["Brawl Pass — 1200 ₽"],
+    ["Brawl Pass Plus — 1600 ₽"],
+    ["Pro Pass — 3300 ₽"],
+    ["⬅️ Назад"]
+], resize_keyboard=True)
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🛒 Магазин открыт", reply_markup=main_menu)
+
+async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text
+
+    if text == "🛒 Купить":
+        await update.message.reply_text("Каталог:", reply_markup=catalog)
+
+    elif text == "🎮 PUBG Mobile":
+        await update.message.reply_text("PUBG цены:", reply_markup=pubg)
+
+    elif text == "📱 Telegram":
+        await update.message.reply_text("Telegram цены:", reply_markup=telegram_menu)
+
+    elif text == "⭐ Brawl Stars":
+        await update.message.reply_text("Brawl Stars:", reply_markup=brawl)
+
+    elif text == "⬅️ Назад":
+        await update.message.reply_text("Главное меню", reply_markup=main_menu)
+
+    else:
+        await update.message.reply_text(f"Вы выбрали: {text}")
+
+app = Application.builder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handler))
+
+app.run_polling()

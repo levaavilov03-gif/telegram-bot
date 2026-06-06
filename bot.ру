@@ -2,7 +2,7 @@
 from telegram import Update, ReplyKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
 
-TOKEN = "ВСТАВЬ_ТОКЕН"
+TOKEN = "8911645798:AAHOpERbttEwWF01GK6aA_jlS80k-rtnGs0"
 
 main_menu = ReplyKeyboardMarkup([["🛒 Купить"]], resize_keyboard=True)
 
